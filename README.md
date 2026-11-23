@@ -7,13 +7,14 @@ Code accompanying the manuscript *Multi-Filter Infrared Pattern Classification f
 | File | Purpose | Manuscript |
 | --- | --- | --- |
 | `notebooks/01_main_session_grouped_pipeline.ipynb` | Session-grouped five-fold cross-validation, region ablation and spatial controls, final fixed-epoch model, independent-session holdout | Sections 2.3–2.6, 3.2–3.4 |
-| `notebooks/02_classifier_baselines.ipynb` | Fourteen comparator classifiers under the identical grouped protocol, session-level bootstrap | Section 3.7, Table 11 |
+| `notebooks/02_classifier_baselines.ipynb` | Fourteen comparator classifiers under the identical grouped protocol, session-level bootstrap | Section 3.7, Table 8 |
 | `notebooks/03_no_filter_control.ipynb` | Physical no-filter control (development and holdout) | Section 2.7, Table 4 |
 | `scripts/04_lamp_response_test.py` | Qualitative detector response to a broadband source through each optical element | Section 2.1, Fig. 3 |
-| `scripts/05_model_size_latency.py` | Model size and single-frame latency | Section 3.7, Table 11 |
+| `scripts/05_model_size_latency.py` | Model size and single-frame latency | Section 3.7, Table 8 |
 | `scripts/06_cnn_int8_holdout.py` | Holdout accuracy after int8 weight quantization | Section 3.7 |
 | `scripts/07_no_filter_holdout_check.py` | Verification of the no-filter holdout archives | Response to reviewers |
 | `scripts/08_reviewer_round2_analyses.py` | Random-forest region ablation, session-level uncertainty, early-stopping and augmentation-order controls, operating threshold | Sections 3.2–3.4 |
+| `multiday/` | Three-day controlled experiment: acquisition GUI, leave-one-day-out CNN evaluation, random-forest and region-mean logistic comparators (see `multiday/README.md`) | Sections 2.8, 2.9, 3.8, Table 10 |
 
 ## Requirements
 
@@ -29,7 +30,7 @@ Fold assignments are read from `source_fold_manifest.csv` produced by notebook 0
 
 ## Data availability
 
-The thermal frames, background references, fold manifests, and per-sample predictions are not included in this repository. They were provided to the reviewers and are available from the corresponding author upon reasonable request.
+The thermal frames (including the raw temperatures of the three-day experiment), background references, fold manifests, trained model weights, and per-sample predictions are not included in this repository. They were provided to the reviewers and are available from the corresponding author upon reasonable request.
 
 ## Citation
 
