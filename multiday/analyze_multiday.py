@@ -16,8 +16,9 @@
 from pathlib import Path
 
 DATA_ROOT = Path("data/multiday")   # folder hasil perekaman (lihat README)
-MODEL_PATH = Path("models/final_model_fixed_epoch.keras")
-ORIG_BACKGROUND_DIR = Path("data/main_dataset/Background")   # background dataset utama
+MODEL_PATH = Path("models/final_model_devonly_reference.keras")   # model final revisi akhir (skrip 09)
+ORIG_BACKGROUND_DIR = Path("data/main_dataset/Background")   # background dataset utama (tidak dipakai bila REF_DEV_CSV ada)
+REF_DEV_CSV = Path("models/background_reference_devonly.csv")   # referensi dari 700 frame clean-air pengembangan (skrip 09)
 OUT_DIR = DATA_ROOT / "_hasil_analisis"
 
 MIN_FRAMES = 100          # rekaman dengan frame lebih sedikit dianggap tidak lengkap
@@ -309,6 +310,9 @@ if JALANKAN_MODEL_BEKU:
     model = tf.keras.models.load_model(MODEL_PATH)
     bg_files = sorted(glob.glob(str(ORIG_BACKGROUND_DIR / "*.csv")))
     bg_asli = np.mean([read_csv_frame(f) for f in bg_files], axis=0) if bg_files else None
+    if REF_DEV_CSV.exists():
+        bg_asli = np.loadtxt(REF_DEV_CSV, delimiter=",", dtype=np.float32).reshape(24, 32)
+        print("Referensi background: data pengembangan saja (REF_DEV_CSV)")
     print(f"Referensi background asli: {len(bg_files)} frame")
 
     # orientasi: background L0 baru vs background asli (harus paling mirip tanpa dibalik)

@@ -30,12 +30,12 @@ The recorded data are provided to the reviewers through the controlled link give
 
 ```
 data/multiday/                 # recordings (one folder per day and session)
-data/main_dataset/Background/  # background frames of the main dataset (frozen-model test only)
-models/final_model_fixed_epoch.keras
+models/final_model_devonly_reference.keras    # final model (scripts/09_holdout_devonly_reference.py)
+models/background_reference_devonly.csv       # development-only background reference (script 09)
 ```
 
 Paths can be changed in the `PENGATURAN` (settings) block at the top of each script:
-`DATA_ROOT`, `MODEL_PATH`, `ORIG_BACKGROUND_DIR`, and `BASE_DIR` for the recorder.
+`DATA_ROOT`, `MODEL_PATH`, `REF_DEV_CSV`, and `BASE_DIR` for the recorder.
 
 ## Running
 
